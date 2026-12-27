@@ -130,6 +130,8 @@ button,input,select,textarea { font:inherit; color:inherit }
 
 .faixa { background:linear-gradient(135deg,var(--hi),var(--lo)); color:var(--tinta); font-weight:600 }
 .faixa ul { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.4rem 2rem; padding-block:1.1rem }
+@media (max-width:900px) { .faixa ul { font-size:.9375rem; column-gap:1rem } }
+@media (max-width:760px) { .faixa ul { flex-direction:column; font-size:inherit } }
 
 /* ---------- Profissões ---------- */
 .cabeca { display:grid; gap:1.25rem; margin-bottom:clamp(2.25rem,5vw,3.75rem) }
@@ -198,7 +200,6 @@ li:first-child>.pergunta { border-radius:14px 14px 0 0 } li:last-child>.pergunta
   .etapas { grid-template-columns:1fr }
   .ficha .botao { padding-inline:1rem; font-size:1.0625rem }
   .bloco { grid-template-columns:96px 1fr; gap:1.1rem } .bloco svg { width:96px }
-  .faixa ul { flex-direction:column }
   .flutua { display:grid; place-items:center; position:fixed; right:1rem; bottom:1rem; z-index:15; width:58px; height:58px; border-radius:50%; background:#25d366; color:#06281a }
   .flutua svg { width:30px }
   .rodape .wrap { padding-bottom:6rem }
