@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-nicho="advocacia">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alan Carvalho | Sites profissionais</title>
+<meta name="description" content="Criação de páginas para advogados, dentistas, arquitetos, nutricionistas, psicólogos e contadores. Veja como ficaria a da sua profissão.">
+<meta property="og:title" content="Um site à altura da sua profissão">
+<meta property="og:description" content="Escolha a sua área e veja a página inteira mudar.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#111d26">
+<script>/* aplica o tema do link antes da primeira pintura */
+(n => { if (/^(odontologia|arquitetura|nutricao|psicologia|contabilidade)$/.test(n)) document.documentElement.dataset.nicho = n })(new URLSearchParams(location.search).get('nicho'))</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Figtree:wght@400;500;600&family=Gloock&family=Marcellus&family=Outfit:wght@500&family=Young+Serif&family=Zilla+Slab:wght@600&display=swap" rel="stylesheet">
+<style>
+/* Cores registradas para que a troca de nicho seja uma transição, não um corte */
+@property --deep   { syntax:'<color>'; inherits:true; initial-value:#5a1a35 }
+@property --hi     { syntax:'<color>'; inherits:true; initial-value:#ff5c82 }
+@property --lo     { syntax:'<color>'; inherits:true; initial-value:#f92056 }
+
+/* ---------- Um tema por profissão: todos saem da mesma paleta neon ---------- */
+[data-nicho="advocacia"]     { --deep:#5a1a35; --hi:#ff5c82; --lo:#f92056; --display:"Gloock",serif; --dw:400; --ds:1 }
+[data-nicho="odontologia"]   { --deep:#0d4a5c; --hi:#8deaf9; --lo:#00ddff; --display:"Outfit",sans-serif; --dw:500; --ds:.98 }
+[data-nicho="arquitetura"]   { --deep:#2f404e; --hi:#ffffff; --lo:#b7bfc6; --display:"Archivo",sans-serif; --dw:600; --ds:.82 }
+[data-nicho="nutricao"]      { --deep:#5e2a2c; --hi:#ffab9e; --lo:#e8695f; --display:"Young Serif",serif; --dw:400; --ds:.94 }
+[data-nicho="psicologia"]    { --deep:#4a1f52; --hi:#eba6e4; --lo:#d45bbd; --display:"Marcellus",serif; --dw:400; --ds:1 }
+[data-nicho="contabilidade"] { --deep:#1d4650; --hi:#a3dce1; --lo:#4c99a1; --display:"Zilla Slab",serif; --dw:600; --ds:1.03 }
+
+/* ---------- Superfícies escuras, iguais em todos os nichos ---------- */
+:root { color-scheme:dark;
+  --deeper:#111d26; --fundo:#111d26; --fundo2:#182530; --alto:#202f3e; --linha:#3d4e5e;
+  --tinta:#0b141b; /* texto sobre a cor de destaque */
+  --texto:#f7f8fa; --texto2:#b7bfc6 }
+
+*,*::before,*::after { box-sizing:border-box }
+html { scroll-behavior:smooth; scroll-padding-top:88px; -webkit-text-size-adjust:100%;
+  transition:--deep .7s,--hi .7s,--lo .7s }
+body { margin:0; font:400 1.0625rem/1.6 "Figtree",system-ui,sans-serif; color:var(--texto); background:var(--fundo) }
+h1,h2,h3,p,ol,ul,dl,dd,figure { margin:0; padding:0 }
+ol,ul { list-style:none }
+a { color:inherit }
+button,input,select,textarea { font:inherit; color:inherit }
+:focus-visible { outline:3px solid var(--lo); outline-offset:3px; border-radius:4px }
+
+.wrap { width:min(1160px,100% - 2.5rem); margin-inline:auto }
+.titulo { font-family:var(--display); font-weight:var(--dw); font-stretch:125%; line-height:1.12; letter-spacing:-.01em; text-wrap:balance }
+.t2 { font-size:calc(clamp(1.9rem,1.3rem + 2.2vw,3rem)*var(--ds)); max-width:20ch }
+.lead { font-size:1.1875rem; max-width:56ch; text-wrap:pretty }
+.escuro { background:var(--fundo2) }
+.claro  { background:var(--fundo2) }
+.secao { padding-block:clamp(4.5rem,9vw,8rem) }
+
+.botao { display:inline-flex; align-items:center; justify-content:center; gap:.6rem; min-height:48px; padding:.7rem 1.5rem;
+  border:0; border-radius:10px; font-weight:600; text-decoration:none; cursor:pointer; color:var(--tinta);
+  background:linear-gradient(135deg,var(--hi),var(--lo)); transition:filter .2s }
+.botao:hover { filter:brightness(1.08) }
+.botao svg { width:1.25em; height:1.25em; flex:none }
+.botao.grande { min-height:58px; padding-inline:2rem; font-size:1.125rem }
+
+.pular { position:fixed; left:1rem; top:-5rem; z-index:99; background:var(--alto); padding:.75rem 1rem }
+.pular:focus { top:1rem }
+
+/* ---------- Topo ---------- */
+.topo { position:fixed; inset:0 0 auto; z-index:20; color:#fff; transition:background-color .3s }
+.topo.rolou { background:var(--fundo) }
+.topo .wrap { display:flex; align-items:center; justify-content:space-between; height:80px; gap:1.5rem }
+.marca { font-family:var(--display); font-weight:var(--dw); font-stretch:125%; font-size:1.6rem; text-decoration:none }
+.topo nav { display:flex; gap:2rem }
+.topo nav a { text-decoration:none; font-weight:500; padding-block:.5rem }
+.topo nav a:hover { color:var(--hi) }
+
+/* ---------- Abertura ---------- */
+.abertura { background:linear-gradient(var(--fundo) 12%,var(--deep) 62%,color-mix(in srgb,var(--lo) 68%,var(--fundo))); padding-top:clamp(7.5rem,15vh,9.5rem); text-align:center; overflow:hidden }
+.abertura h1 { font-size:calc(min(10.2vw,1.4rem + 4.6vw,4.75rem)*var(--ds)); line-height:1.06; height:calc(min(10.2vw,1.4rem + 4.6vw,4.75rem)*2.2); display:grid; align-content:center }
+.abertura h1 span { display:block }
+.abertura h1 .troca { color:var(--hi) }
+.abertura .lead { margin:1.25rem auto 1.75rem; color:rgb(255 255 255/.82) }
+.dica { margin-top:2.25rem; font-weight:500; color:var(--hi) }
+
+/* ---------- Navegador com uma aba por profissão ---------- */
+.navegador { margin-top:.9rem; text-align:left; border-radius:14px 14px 0 0; background:var(--alto);
+  box-shadow:0 0 0 1px rgb(255 255 255/.18),0 -10px 80px rgb(0 0 0/.28) }
+.abas { display:flex; gap:2px; padding:8px 8px 0; overflow-x:auto; scrollbar-width:none; border-radius:14px 14px 0 0;
+  background:var(--fundo) }
+.abas::-webkit-scrollbar { display:none }
+.aba { flex:1 0 auto; min-height:44px; padding:.45rem 1.1rem; border:0; border-radius:9px 9px 0 0; background:transparent;
+  color:#fff; font-weight:500; font-size:1rem; cursor:pointer }
+.aba:hover { background:rgb(255 255 255/.16) }
+.aba[aria-selected="true"] { background:var(--alto); color:var(--hi); font-weight:600 }
+.aba:focus-visible { outline-offset:-4px }
+.endereco { padding:.6rem 1.1rem; font-size:.9375rem; color:var(--texto2) }
+
+.demo { container-type:inline-size; background:var(--fundo) }
+.demo-hero { position:relative; overflow:hidden; color:#fff; background:linear-gradient(120deg,var(--deep),var(--deeper)); min-height:470px; display:flex; flex-direction:column }
+.demo-topo { position:relative; z-index:1; display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.2rem 2.2rem }
+.demo-topo b { font-family:var(--display); font-weight:var(--dw); font-stretch:125%; font-size:1.25rem }
+.demo-topo span { font-size:.9375rem; word-spacing:1.1em; opacity:.85 }
+.demo-texto { position:relative; z-index:1; margin-block:auto; padding:1.5rem 2.2rem 3rem; max-width:620px }
+.demo-texto p.h { font-family:var(--display); font-weight:var(--dw); font-stretch:125%; line-height:1.12; font-size:calc(clamp(1.8rem,5cqi,3.2rem)*var(--ds)); text-wrap:balance }
+.demo-texto p.s { margin:1rem 0 1.5rem; max-width:min(44ch,48cqi); color:rgb(255 255 255/.85) }
+.demo-cta { display:inline-block; padding:.65rem 1.25rem; font-weight:600; color:var(--tinta); background:linear-gradient(135deg,var(--hi),var(--lo)); border-radius:var(--raio,8px) }
+.demo-arte { position:absolute; right:2.2rem; top:82px; width:min(38cqi,365px); color:var(--lo) }
+.demo-arte svg { display:block; width:100%; overflow:visible }
+.demo-servicos { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; padding:2rem 2.2rem 2.4rem }
+.demo-servicos b { display:block; font-family:var(--display); font-weight:var(--dw); font-stretch:125%; font-size:1.2rem; line-height:1.25; margin-bottom:.3rem }
+.demo-servicos div { font-size:1rem }
+/* cada nicho também muda a composição */
+[data-nicho="odontologia"] .demo, [data-nicho="psicologia"] .demo { --raio:99px }
+[data-nicho="arquitetura"] .demo { --raio:0 }
+[data-nicho="psicologia"] .demo-texto { margin-inline:auto; text-align:center }
+[data-nicho="psicologia"] .demo-texto p.s { margin-inline:auto }
+[data-nicho="psicologia"] .demo-arte { right:50%; top:50%; translate:50% -50%; width:min(80cqi,760px); opacity:.3 }
+@container (max-width:620px) {
+  .demo-topo { padding-inline:1.25rem } .demo-topo span { display:none }
+  .demo-texto { padding-inline:1.25rem } .demo-texto p.s { max-width:44ch }
+  .demo-arte { width:78cqi; right:-22%; opacity:.22 }
+  .demo-servicos { grid-template-columns:1fr; gap:1.1rem; padding-inline:1.25rem }
+}
+
+.faixa { background:linear-gradient(135deg,var(--hi),var(--lo)); color:var(--tinta); font-weight:600 }
+.faixa ul { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.4rem 2rem; padding-block:1.1rem }
+
+/* ---------- Profissões ---------- */
+.cabeca { display:grid; gap:1.25rem; margin-bottom:clamp(2.25rem,5vw,3.75rem) }
+.pergunta { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,6fr) auto; align-items:center; gap:.5rem 2rem; width:100%;
+  padding:1.6rem 2rem; border:0; text-align:left; cursor:pointer; color:#fff; background:var(--deep); transition:padding .3s,background-color .3s }
+li:first-child>.pergunta { border-radius:14px 14px 0 0 } li:last-child>.pergunta { border-radius:0 0 14px 14px }
+.pergunta:hover { background:var(--deeper) }
+.pergunta:focus-visible { outline-offset:-6px }
+.pergunta .nome { font-family:var(--display); font-weight:var(--dw); font-stretch:125%; font-size:calc(clamp(1.5rem,1.1rem + 1.5vw,2.2rem)*var(--ds)); line-height:1.15; color:var(--hi) }
+.pergunta .q { font-size:1.125rem; line-height:1.45 }
+.pergunta .ver { font-weight:600; text-decoration:underline; text-underline-offset:.25em; white-space:nowrap }
+
+/* ---------- Anatomia ---------- */
+.anatomia { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(2.5rem,7vw,6.5rem) }
+.anatomia .cabeca { align-content:start; position:sticky; top:120px; align-self:start; margin:0 }
+.anatomia .cabeca .lead { color:rgb(255 255 255/.82) }
+.bloco { display:grid; grid-template-columns:150px 1fr; gap:1.75rem; align-items:center; padding-block:1.1rem }
+.bloco h3 { font-size:1.25rem; font-weight:600; line-height:1.3; margin-bottom:.25rem }
+.bloco p { color:rgb(255 255 255/.82); max-width:46ch }
+.bloco svg { width:150px; display:block; color:var(--hi) }
+
+/* ---------- Quem faz ---------- */
+.quem { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:clamp(2rem,6vw,5.5rem); align-items:end }
+.quem .t2 { font-size:calc(clamp(2.2rem,1.4rem + 3.4vw,4rem)*var(--ds)); max-width:15ch }
+.quem .texto { display:grid; gap:1.1rem }
+
+/* ---------- Etapas ---------- */
+.etapas { counter-reset:e; display:grid; grid-template-columns:repeat(4,1fr); gap:2rem }
+.etapas li { counter-increment:e }
+.etapas li::before { content:counter(e); display:block; font-family:var(--display); font-weight:var(--dw); font-size:3.5rem; line-height:1; color:var(--hi); margin-bottom:1rem }
+.etapas h3 { font-size:1.25rem; font-weight:600; line-height:1.3; margin-bottom:.4rem }
+
+/* ---------- Dúvidas ---------- */
+.duvidas { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(2rem,7vw,6.5rem) }
+.duvidas details { border-bottom:1px solid var(--linha) }
+.duvidas summary { cursor:pointer; padding:1.25rem 0; font-size:1.1875rem; font-weight:600; list-style:none; display:flex; justify-content:space-between; gap:1.5rem }
+.duvidas summary::-webkit-details-marker { display:none }
+.duvidas summary::after { content:"+"; font-size:1.6rem; line-height:1; font-weight:400 }
+.duvidas details[open] summary::after { content:"\2212" }
+.duvidas details p { padding-bottom:1.4rem; max-width:60ch }
+
+/* ---------- Contato ---------- */
+.contato { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(2.5rem,7vw,6rem); align-items:center }
+.contato .lead { margin-top:1.25rem; color:rgb(255 255 255/.82) }
+.ficha { display:grid; gap:1.15rem; padding:clamp(1.5rem,3.5vw,2.5rem); border-radius:14px; background:var(--alto) }
+.ficha label { display:grid; gap:.35rem; font-weight:600 }
+.ficha input,.ficha select,.ficha textarea { width:100%; min-height:50px; padding:.7rem .9rem; font-weight:400; background:var(--fundo); border:1px solid #7d8b97; border-radius:8px }
+.ficha textarea { min-height:104px; resize:vertical }
+.ficha small { font-size:.9375rem; color:var(--texto2) }
+
+.rodape { background:var(--fundo); color:rgb(255 255 255/.82) }
+.rodape .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem 2rem; padding-block:2.5rem }
+.rodape ul { display:flex; flex-wrap:wrap; gap:.25rem 1.5rem }
+.rodape li a { display:inline-block; padding-block:.5rem }
+.flutua { display:none }
+
+@media (max-width:900px) {
+  .topo nav { display:none }
+  .anatomia,.quem,.duvidas,.contato { grid-template-columns:1fr }
+  .anatomia .cabeca { position:static }
+  .etapas { grid-template-columns:1fr 1fr }
+  .pergunta { grid-template-columns:1fr; padding:1.4rem 1.5rem }
+}
+@media (max-width:560px) {
+  .topo .wrap { height:68px } .topo .botao { display:none }
+  .etapas { grid-template-columns:1fr }
+  .ficha .botao { padding-inline:1rem; font-size:1.0625rem }
+  .bloco { grid-template-columns:96px 1fr; gap:1.1rem } .bloco svg { width:96px }
+  .faixa ul { flex-direction:column }
+  .flutua { display:grid; place-items:center; position:fixed; right:1rem; bottom:1rem; z-index:15; width:58px; height:58px; border-radius:50%; background:#25d366; color:#06281a }
+  .flutua svg { width:30px }
+  .rodape .wrap { padding-bottom:6rem }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto }
+  *,*::before,*::after,html { transition:none!important; animation:none!important }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="zap" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.100l-.8 1c-.1.2-.3.2-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.200-.4.600-1.200.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300c-.2.300-.9.900-.9 2.200s.9 2.500 1.100 2.700c.1.200 1.800 2.800 4.400 3.900 1.600.7 2.300.8 3.100.6.500-.1 1.500-.6 1.700-1.200.2-.6.200-1.100.1-1.200 0-.1-.2-.2-.6-.4Z"/></symbol>
+</svg>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="#inicio" data-marca>Vitrine</a>
+    <nav aria-label="Principal">
+      <a href="#profissoes">Profissões</a>
+      <a href="#pagina">O que vem na página</a>
+      <a href="#etapas">Como funciona</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="botao" data-zap><svg aria-hidden="true"><use href="#zap"/></svg>Pedir orçamento</a>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<section class="abertura escuro" id="inicio">
+  <div class="wrap">
+    <h1 class="titulo"><span>Um site à altura</span><span class="troca">da sua profissão</span></h1>
+    <p class="lead">Tenha uma página profissional que apresenta confiança. <br>Quem chega entende o que você faz e chama direto no seu WhatsApp.</p>
+    <a class="botao grande" data-zap><svg aria-hidden="true"><use href="#zap"/></svg>Pedir orçamento</a>
+    <p class="dica" id="dica">Teste as abas abaixo e vejo os exemplos em tempo real.</p>
+
+    <div class="navegador">
+      <div class="abas" role="tablist" aria-labelledby="dica" id="abas"></div>
+      <div class="endereco" id="endereco"></div>
+      <div class="demo" id="demo" role="tabpanel" tabindex="0"></div>
+    </div>
+  </div>
+</section>
+
+<div class="faixa">
+  <ul class="wrap">
+    <li>Atendimento online para todo o Brasil</li>
+    <li>Feito primeiro para o celular</li>
+    <li>Contato direto no seu WhatsApp</li>
+  </ul>
+</div>
+
+<section class="secao" id="profissoes">
+  <div class="wrap">
+    <div class="cabeca">
+      <h2 class="titulo t2">Cada cliente chega com uma pergunta</h2>
+      <p class="lead">Quem procura um dentista não pensa como quem procura um contador. A página começa respondendo o que o seu cliente quer saber primeiro.</p>
+    </div>
+    <ul id="lista"></ul>
+  </div>
+</section>
+
+<section class="secao escuro" id="pagina">
+  <div class="wrap anatomia">
+    <div class="cabeca">
+      <h2 class="titulo t2">O que vem na sua página:</h2>
+      <p class="lead">Esta página usa a mesma estrutura que eu monto para os meus clientes.</p>
+    </div>
+    <ul>
+      <li class="bloco">
+        <svg viewBox="0 0 150 84" aria-hidden="true"><rect width="150" height="84" rx="6" fill="#fff" fill-opacity=".12"/><path d="M35 26h80M48 38h54" stroke="#fff" stroke-width="6"/><rect x="52" y="53" width="46" height="14" rx="3" fill="currentColor"/></svg>
+        <div><h3>Abertura</h3><p>Diz o que você faz, para quem, e mostra o botão de contato sem precisar rolar.</p></div>
+      </li>
+      <li class="bloco">
+        <svg viewBox="0 0 150 84" aria-hidden="true"><rect width="150" height="84" rx="6" fill="#fff" fill-opacity=".12"/><path d="M12 16h126v14H12zM12 35h126v14H12z" fill="#fff" fill-opacity=".35"/><path d="M12 54h126v14H12z" fill="currentColor"/></svg>
+        <div><h3>Áreas de atuação</h3><p>Seus serviços explicados com as palavras que os clientes usam, sem termo técnico solto.</p></div>
+      </li>
+      <li class="bloco">
+        <svg viewBox="0 0 150 84" aria-hidden="true"><rect width="150" height="84" rx="6" fill="#fff" fill-opacity=".12"/><rect x="12" y="12" width="50" height="60" rx="3" fill="currentColor"/><path d="M74 24h62M74 38h62M74 52h40" stroke="#fff" stroke-width="5"/></svg>
+        <div><h3>Sua história</h3><p>Quem você é, sua formação e o seu jeito de atender, com fotos suas de verdade.</p></div>
+      </li>
+      <li class="bloco">
+        <svg viewBox="0 0 150 84" aria-hidden="true"><rect width="150" height="84" rx="6" fill="#fff" fill-opacity=".12"/><path d="M14 16h78a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H28l-10 8v-8h-4z" fill="#fff" fill-opacity=".45"/><path d="M58 46h76v24h-4v7l-9-7H58z" fill="currentColor"/></svg>
+        <div><h3>Avaliações</h3><p>O que os seus clientes já dizem no Google, quando as regras da sua profissão permitem.</p></div>
+      </li>
+      <li class="bloco">
+        <svg viewBox="0 0 150 84" aria-hidden="true"><rect width="150" height="84" rx="6" fill="#fff" fill-opacity=".12"/><path d="M0 58 60 0M40 84 126 0M84 84l66-60M0 22l70 62" stroke="#fff" stroke-opacity=".35" stroke-width="5"/><path d="M75 66S56 46 56 33a19 19 0 0 1 38 0c0 13-19 33-19 33Z" fill="currentColor"/></svg>
+        <div><h3>Contato e endereço</h3><p>WhatsApp com a mensagem já escrita e mapa para quem vai até você.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="wrap quem">
+    <h2 class="titulo t2">Fale diretamente comigo</h2>
+    <!-- Personalize: este é o melhor lugar para seu nome, sua foto e sua história. -->
+    <div class="texto">
+      <p class="lead">Sou Desenvolvedor Web há 10 anos e trabalho criando soluções inteligentes.</p>
+      <p>Você me explica o seu trabalho e montamos uma apresentação que vai para o site no ar.</p>
+    </div>
+  </div>
+</section>
+
+<section class="secao claro" id="etapas">
+  <div class="wrap">
+    <div class="cabeca"><h2 class="titulo t2">Da primeira conversa ao site no ar</h2></div>
+    <ol class="etapas">
+      <li><h3>Conversa</h3><p>Você me conta o que faz, quem atende e o que mais perguntam.</p></li>
+      <li><h3>Proposta</h3><p>Envio o que será feito, o prazo e o valor antes de começar.</p></li>
+      <li><h3>Criação</h3><p>Desenvolvo e implemento a página. Você vê funcionando e pede ajustes, se necessário.</p></li>
+      <li><h3>Publicação</h3><p>Coloco no seu domínio registrado e faço o teste final no ar.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="secao" id="duvidas">
+  <div class="wrap duvidas">
+    <h2 class="titulo t2">Dúvidas comuns</h2>
+    <div>
+      <details open><summary>Quanto custa?</summary><p>Depende do número de seções e do que você já tem pronto, como textos e fotos. O valor vai fechado na proposta, antes de qualquer trabalho começar.</p></details>
+      <details><summary>Minha profissão não está nas abas. Você faz?</summary><p>Faço. As abas são exemplos. A estrutura funciona para qualquer profissional que atende por conversa, consulta ou visita.</p></details>
+      <details><summary>Preciso escrever os textos?</summary><p>Não. Você responde às minhas perguntas e eu escrevo. Nada vai para o ar sem a sua aprovação.</p></details>
+      <details><summary>Meu conselho tem regras de publicidade. E agora?</summary><p>Conselhos como OAB, CFO, CFN e CFP têm normas próprias. Levamos isso em conta na redação, e a conferência final do conteúdo é sua, que responde pelo registro.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="secao escuro" id="contato">
+  <div class="wrap contato">
+    <div>
+      <h2 class="titulo t2">Conte o que você faz</h2>
+      <p class="lead">O WhatsApp abre com a mensagem pronta. Você confere e envia.</p>
+    </div>
+    <form class="ficha" id="ficha">
+      <label>Seu nome<input name="nome" autocomplete="name" required></label>
+      <label>Sua profissão<select name="nicho" id="escolha"></select></label>
+      <label>O que o site precisa resolver?<textarea name="objetivo" placeholder="Ex.: receber mais pedidos de consulta"></textarea></label>
+      <button class="botao grande" type="submit"><svg aria-hidden="true"><use href="#zap"/></svg>Abrir conversa no WhatsApp</button>
+      <small>Nada fica salvo nesta página.</small>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <a class="marca" href="#inicio" data-marca>Alan Carvalho</a>
+    <ul>
+      <li><a href="#profissoes">Profissões</a></li>
+      <li><a href="#pagina">O que vem na página</a></li>
+      <li><a href="#etapas">Como funciona</a></li>
+      <li><a href="#duvidas">Dúvidas</a></li>
+    </ul>
+  </div>
+</footer>
+<a class="flutua" data-zap aria-label="Pedir orçamento pelo WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#zap"/></svg></a>
+
+<script>
+/* ========== EDITE AQUI ========== */
+const CONFIG = {
+  marca: 'Alan Carvalho',   // nome provisório: troque pelo seu (e também no <title>)
+  whatsapp: '5569992688026'        // só números, com 55 e DDD. Ex.: '5511999999999'
+};
+/* ================================ */
+
+const gomos = Array.from({length:9},(_,i)=>`<path d="M200 186 163 76q37-30 74 0Z" transform="rotate(${i*40} 200 200)"/>`).join('');
+const NICHOS = {
+  advocacia: { nome:'Advocacia', pergunta:'“Eu tenho direito? E quanto tempo isso leva?”',
+    marca:'Prado & Lins', url:'pradoelins.adv.br', menu:'Atuação Escritório Contato',
+    h:'Seu direito explicado antes de ser defendido', s:'Direito de família e previdenciário, com cada passo do processo em linguagem clara.', cta:'Falar com uma advogada',
+    sv:[['Família','Divórcio, guarda e pensão'],['Previdência','Aposentadorias e benefícios'],['Inventário','Partilha e sucessão']],
+    arte:'<g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M200 60v280M130 350h140M70 108q65 0 130-18 65 18 130 18M70 108 25 235M70 108l45 127M330 108l-45 127M330 108l45 127"/></g><path fill="currentColor" d="M15 235h110a55 42 0 0 1-110 0ZM275 235h110a55 42 0 0 1-110 0Z"/><circle cx="200" cy="52" r="15" fill="currentColor"/>' },
+  odontologia: { nome:'Odontologia', pergunta:'“Vai doer? Dá para parcelar?”',
+    marca:'Clínica Marés', url:'clinicamares.com.br', menu:'Tratamentos Equipe Agendar',
+    h:'Dentista sem frio na barriga', s:'Você entende o tratamento, vê o plano e só então decide. Tudo no seu ritmo.', cta:'Agendar avaliação',
+    sv:[['Limpeza','Prevenção e rotina'],['Alinhadores','Correção discreta'],['Implantes','Do exame à prótese']],
+    arte:'<path fill="currentColor" d="M200 82C150 40 62 52 62 146c0 62 32 86 38 146 6 58 52 58 58 0 4-42 12-64 42-64s38 22 42 64c6 58 52 58 58 0 6-60 38-84 38-146 0-94-88-106-138-64Z"/><path d="M104 146c0-34 18-52 46-52" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/>' },
+  arquitetura: { nome:'Arquitetura', pergunta:'“Será que combina com o que eu imagino?”',
+    marca:'Vão Livre', url:'vaolivre.arq.br', menu:'Projetos Processo Visita',
+    h:'A casa começa pela rotina de quem mora', s:'Projetos residenciais e reformas desenhados a partir do uso, da luz e do terreno.', cta:'Marcar uma visita',
+    sv:[['Casas','Do terreno à obra'],['Reformas','Apartamentos e casas'],['Interiores','Mobiliário e luz']],
+    arte:'<g fill="none" stroke="currentColor"><path stroke-width="13" d="M40 50h320v170M360 280v70H200M140 350H40V50M40 200h90M190 200h60V50M250 200h110M200 350v-70"/><path stroke-width="4" d="M130 200a60 60 0 0 1 60-60v60M360 220a60 60 0 0 0-60 60h60M140 350a60 60 0 0 1 60-60M70 80h70v50H70zM285 80h50v80h-50zM70 250h90v45H70z"/></g>' },
+  nutricao: { nome:'Nutrição', pergunta:'“Vou ter que cortar tudo o que eu gosto?”',
+    marca:'Lia Campos', url:'liacamposnutri.com.br', menu:'Consultas Receitas Contato',
+    h:'Comer bem cabe na sua semana', s:'Planos alimentares feitos para o seu horário, o seu bolso e o que você gosta de comer.', cta:'Marcar consulta',
+    sv:[['Rotina','Plano para o dia a dia'],['Esporte','Treino e recuperação'],['Família','Da infância à maturidade']],
+    arte:`<circle cx="200" cy="200" r="172" fill="currentColor"/><circle cx="200" cy="200" r="150" fill="#ececec"/><g fill="currentColor">${gomos}</g>` },
+  psicologia: { nome:'Psicologia', pergunta:'“Como é a primeira sessão?”',
+    marca:'Helena Duarte', url:'helenaduartepsi.com.br', menu:'Abordagem Sessões Contato',
+    h:'Um lugar para pensar em voz alta', s:'Psicoterapia para adultos, presencial ou por vídeo. A primeira sessão é uma conversa.', cta:'Conversar sobre horários',
+    sv:[['Individual','Sessões semanais'],['Online','De onde você estiver'],['Casais','Conversas a três']],
+    arte:'<g fill="none" stroke="currentColor" stroke-width="7"><circle cx="200" cy="200" r="190"/><circle cx="200" cy="222" r="158"/><circle cx="200" cy="244" r="126"/><circle cx="200" cy="266" r="94"/><circle cx="200" cy="288" r="62"/></g>' },
+  contabilidade: { nome:'Contabilidade', pergunta:'“Estou pagando imposto a mais?”',
+    marca:'Saldo Contábil', url:'saldocontabil.com.br', menu:'Serviços Planos Contato',
+    h:'Imposto em dia, sem surpresa no fim do mês', s:'Contabilidade para pequenas empresas e autônomos, com prazos avisados com antecedência.', cta:'Falar com um contador',
+    sv:[['Abertura','Seu CNPJ do início'],['Mensal','Impostos e folha'],['Pessoa física','Declaração anual']],
+    arte:'<g fill="currentColor"><path d="M40 60h320v34H40zM40 116h210v34H40zM40 172h270v34H40zM40 228h130v34H40z"/><path d="M40 306h320v8H40zM40 324h320v8H40z"/></g>' }
+};
+
+const $ = s => document.querySelector(s);
+const raiz = document.documentElement;
+const ids = Object.keys(NICHOS);
+let atual = 'advocacia';
+
+// Sem número configurado, o WhatsApp abre pedindo para escolher o contato.
+const linkZap = msg => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+document.querySelectorAll('[data-marca]').forEach(e => e.textContent = CONFIG.marca);
+$('#abas').innerHTML = ids.map(id => `<button class="aba" role="tab" id="aba-${id}" aria-controls="demo" data-ir="${id}">${NICHOS[id].nome}</button>`).join('');
+$('#lista').innerHTML = ids.map(id => `<li data-nicho="${id}"><button class="pergunta" data-ir="${id}" data-subir>
+  <span class="nome">${NICHOS[id].nome}</span><span class="q">${NICHOS[id].pergunta}</span><span class="ver">Ver exemplo</span></button></li>`).join('');
+$('#escolha').innerHTML = ids.map(id => `<option value="${id}">${NICHOS[id].nome}</option>`).join('') + '<option value="outra">Outra profissão</option>';
+
+function mostrar(id) {
+  atual = id;
+  const n = NICHOS[id];
+  raiz.dataset.nicho = id;
+
+  $('#endereco').textContent = `${n.url} (marca fictícia, criada como exemplo)`;
+  $('#demo').setAttribute('aria-labelledby', 'aba-' + id);
+  $('#demo').innerHTML = `<div class="demo-hero"><div class="demo-arte" aria-hidden="true"><svg viewBox="0 0 400 400">${n.arte}</svg></div>
+    <div class="demo-topo"><b>${n.marca.replace('&','&amp;')}</b><span>${n.menu}</span></div>
+    <div class="demo-texto"><p class="h">${n.h}</p><p class="s">${n.s}</p><span class="demo-cta">${n.cta}</span></div></div>
+    <div class="demo-servicos">${n.sv.map(([a,b]) => `<div><b>${a}</b>${b}</div>`).join('')}</div>`;
+  document.querySelectorAll('.aba').forEach(a => {
+    const on = a.dataset.ir === id;
+    a.setAttribute('aria-selected', on); a.tabIndex = on ? 0 : -1;
+    if (on) { const t = $('#abas'); t.scrollLeft = a.offsetLeft - t.offsetLeft - (t.clientWidth - a.offsetWidth) / 2; }
+  });
+  $('#escolha').value = id;
+  document.querySelectorAll('[data-zap]').forEach(a => {
+    a.href = linkZap(`Olá! Vi o exemplo de ${n.nome.toLowerCase()} na sua página e gostaria de um orçamento para criar o meu site.`);
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-ir]');
+  if (!b) return;
+  mostrar(b.dataset.ir);
+  try { history.replaceState(null, '', '?nicho=' + b.dataset.ir); } catch {}
+  if ('subir' in b.dataset) { $('.navegador').scrollIntoView(); $('#aba-' + atual).focus({preventScroll:true}); }
+});
+$('#abas').addEventListener('keydown', e => {
+  const i = ids.indexOf(atual);
+  const j = { ArrowRight:i+1, ArrowLeft:i-1, Home:0, End:ids.length-1 }[e.key];
+  if (j === undefined) return;
+  e.preventDefault();
+  mostrar(ids[(j + ids.length) % ids.length]);
+  $('#aba-' + atual).focus();
+});
+$('#ficha').addEventListener('submit', e => {
+  e.preventDefault();
+  const d = new FormData(e.target), id = d.get('nicho'), obj = d.get('objetivo').trim();
+  window.open(linkZap(`Olá! Meu nome é ${d.get('nome').trim()} e gostaria de fazer um orçamento para criar o meu site.\nProfissão: ${NICHOS[id]?.nome ?? 'outra'}` + (obj ? `\nObjetivo: ${obj}` : '')), '_blank', 'noopener');
+});
+const rolar = () => $('.topo').classList.toggle('rolou', scrollY > 24);
+addEventListener('scroll', rolar, {passive:true}); rolar();
+
+// ?nicho=odontologia abre a página já no exemplo certo
+const pedido = new URLSearchParams(location.search).get('nicho');
+mostrar(ids.includes(pedido) ? pedido : atual);
+</script>
+</body>
+</html>
